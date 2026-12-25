@@ -35,7 +35,7 @@ async function runContext(browser,base,viewport,isFile=false){
     });
     p=await context.newPage();p.on('pageerror',e=>pageErrors.push(e.message));
     await p.goto(isFile?pathToFileURL(path.join(root,'index.html')).href:base+'index.html');
-    await p.locator('#mode option').first().waitFor({timeout:10000});
+    await p.locator('#mode option').first().waitFor({state:'attached',timeout:10000});
     const label=selected+' '+viewport.width+'px '+(isFile?'file':'http');
     const check=(name,ok)=>say(label+' '+name,ok);
     const get=()=>p.locator('#output').inputValue();
