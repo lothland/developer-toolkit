@@ -1,0 +1,53 @@
+name: Toolkit RC1 cross-browser QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - name: Fetch exact workflow source (public repository)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/qa-source"
+          git -C "$RUNNER_TEMP/qa-source" remote add origin https://github.com/lothland/developer-toolkit.git
+          git -C "$RUNNER_TEMP/qa-source" fetch --depth 1 origin "$GITHUB_SHA"
+          git -C "$RUNNER_TEMP/qa-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/qa-source" rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify immutable public RC1 release artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --max-time 60 -o toolkit-rc1.zip https://github.com/lothland/developer-toolkit/releases/download/v0.1.0-rc.1/LOTHLAND-Developer-Toolkit-v0.1.0-rc.1.zip
+          printf '%s  %s\n' 'e8a44e3e1cb7f4e72095643f9578bd16bb736975c6d655e82835c02dd0a13d6c' toolkit-rc1.zip | sha256sum -c -
+          mkdir -p rc1
+          unzip -q toolkit-rc1.zip -d rc1
+          cd rc1/lothland-developer-toolkit
+          npm test
+      - name: Install pinned browser-testing dependency on temporary runner
+        shell: bash
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          node --version
+          npm install --prefix "$RUNNER_TEMP/toolkit-qa-deps" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/toolkit-browser-binaries"
+          node "$RUNNER_TEMP/toolkit-qa-deps/node_modules/playwright/cli.js" install --with-deps "$BROWSER"
+      - name: Run exact artifact in fresh browser contexts
+        shell: bash
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/toolkit-browser-binaries"
+          export NODE_PATH="$RUNNER_TEMP/toolkit-qa-deps/node_modules"
+          node "$RUNNER_TEMP/qa-source/tests/cross-browser-qa.cjs" "$BROWSER" "$RUNNER_TEMP/rc1/lothland-developer-toolkit"
