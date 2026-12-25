@@ -1,0 +1,14 @@
+{
+  "name": "lothland-developer-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone, local-only developer toolkit candidate",
+  "scripts": {
+    "test": "node --test tests/toolkit.test.cjs",
+    "test:browser": "node tests/browser-smoke.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

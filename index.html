@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LOTHLAND Developer Toolkit · Local workspace</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script src="src/toolkit.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside aria-label="Toolkit navigation">
+      <div class="brand"><span class="brandmark" aria-hidden="true">∞</span><div><strong>LOTHLAND</strong><small>Developer Toolkit</small></div></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav aria-label="Tools" id="tools">
+        <button data-tool="json" aria-current="page"><span class="icon">{ }</span><span>JSON Studio<small>Validate and format</small></span></button>
+        <button data-tool="csv"><span class="icon">⊞</span><span>CSV Inspector<small>Headers and shape</small></span></button>
+        <button data-tool="codec"><span class="icon">⇄</span><span>Codec Lab<small>UTF-8 and URL tools</small></span></button>
+        <button data-tool="hash"><span class="icon">#</span><span>Integrity Check<small>SHA-256 fingerprints</small></span></button>
+        <button data-tool="release"><span class="icon">✓</span><span>Release Preflight<small>Find risky text patterns</small></span></button>
+      </nav>
+      <div class="privacy"><b><span class="dot"></span>Local processing</b><p>No accounts, API requests or telemetry. Inputs stay in this page's memory.</p></div>
+      <div class="aside-footer">v0.1.0 · Release candidate</div>
+    </aside>
+    <main>
+      <header class="topbar"><span>BUILD BETTER / DEVELOPER TOOLS</span><span class="pill">● &nbsp; OFFLINE READY</span></header>
+      <section class="hero"><p class="eyebrow">ENGINEERING WORKSPACE</p><h1 id="title">JSON Studio</h1><p id="desc">Validate and format JSON while retaining exact string and number tokens.</p></section>
+      <section class="card" aria-label="Tool workspace">
+        <div class="toolbar">
+          <div><label for="mode" id="mode-label">Format</label><select id="mode"></select></div>
+          <div class="toolbar-actions"><button class="secondary" id="sample">Load sample</button><button class="secondary" id="clear">Clear</button><button class="primary" id="run">Run check <span aria-hidden="true">→</span></button></div>
+        </div>
+        <div class="filebar" id="filebar" hidden><label for="file">Hash a local file (max 32 MiB)</label><input id="file" type="file"><span id="file-info"></span></div>
+        <div class="editors">
+          <section><div class="editor-head"><label for="input">INPUT</label><span id="input-count">0 characters</span></div><textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="1000000" placeholder="Paste text here…"></textarea></section>
+          <section><div class="editor-head"><label for="output">RESULT</label><button class="text-btn" id="copy" disabled>Copy result</button></div><textarea id="output" readonly spellcheck="false" tabindex="0" placeholder="Results appear here…"></textarea></section>
+        </div>
+        <div class="status" role="status" aria-live="polite" id="status">Ready. Choose a sample or paste your own input.</div>
+      </section>
+      <section class="callout"><div class="callout-icon" aria-hidden="true">i</div><div><h2 id="tip-title">Preserve the source</h2><p id="tip">Formatting does not normalize numeric tokens or remove duplicate keys. Syntax validation is not schema validation.</p></div></section>
+      <footer>LOTHLAND · Practical software for the web <span>Built for developers, not data collection.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
