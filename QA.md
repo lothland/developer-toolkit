@@ -1,12 +1,34 @@
-# Verification — 0.1.0 release candidate
+# Verification — 0.1.0
 
-## Executed successfully
-- Node.js 24.24.0: 48/48 unit checks, including JSON exact numeric tokens, CSV strict quoting, caps, Unicode encoding, SHA-256 reference digests, redacted preflight findings and error cases.
-- Both browser JavaScript files passed syntax checks.
-- Actual local web preview in Chrome: five utility samples passed, JSON invalid syntax error passed, Unicode Base64 roundtrip passed, local file SHA-256 matched an independent shell SHA-256, preflight result did not echo the synthetic match, Clear reset content; desktop layout visually inspected.
-- Runtime source review: local stylesheet/scripts, no external API, telemetry, dynamic HTML insertion or local storage use; CSP denies outgoing application connections.
+## Cross-browser evidence (RC1)
 
-## Not verified
-- The optional automated Chromium harness could not start because the test container's Chromium executable was missing. It is supplied for independent testing.
-- Direct file:// opening, other browsers, narrow-mobile rendering and comprehensive accessibility testing remain unverified. The local web preview was verified instead.
-- Verification was performed before publication. No hosted service or npm package is part of this release.
+[GitHub Actions run #2](https://github.com/lothland/developer-toolkit/actions/runs/51808573495)
+verified the published RC1 ZIP (SHA-256
+`e8a44e3e1cb7f4e72095643f9578bd16bb736975c6d655e82835c02dd0a13d6c`).
+
+- Chromium, Firefox and Playwright WebKit: all three Linux jobs passed.
+- 201/201 browser assertions: 153 loopback checks across desktop 1360px and
+  narrow 390px/320px viewports, plus 48 desktop direct-file checks.
+- 48/48 core unit tests passed on each runner; the exact RC1 ZIP checksum matched on all three runners.
+- Covered all five utilities, malformed inputs, Unicode, text and file hashing,
+  redaction, clearing, clipboard behavior/fallback, layout, application requests,
+  runtime exceptions and fresh-context browser storage.
+
+## Stable artifact
+
+The JavaScript, stylesheet, license and core tests are byte-for-byte unchanged
+from RC1. The stable HTML changes only the visible release label; README,
+changelog, QA notes and package description were refreshed. The manual RC1
+QA workflow and corrected cross-browser harness are included for reproducibility.
+The workflow still checks the original RC1 artifact.
+
+The stable package is separately checked with the 48 core unit tests, syntax
+checks, source-equivalence comparison and its own ZIP checksum. The linked
+cross-browser run checked RC1, not the newly labeled stable ZIP.
+
+## Limitations
+
+Linux engine checks and emulated viewport coverage do not constitute physical
+mobile-device, Safari, accessibility, performance or security certification.
+Release Preflight is heuristic, not a comprehensive secret scanner.
+No hosted deployment or npm publication is part of this release.
