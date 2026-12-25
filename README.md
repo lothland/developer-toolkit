@@ -36,6 +36,10 @@ Open http://127.0.0.1:8765/ on the same computer. Stop the server with Ctrl+C. T
 
 The tools run locally after extraction. For confidential material, understand the application, browser extension and operating-system limitations below.
 
+## Developer guides
+
+- [Why your JSON formatter might silently change your data](docs/json-number-precision.md): reproducible JavaScript number precision example and a token-preserving approach.
+
 ## Safety and limitations
 
 - No sign-in, analytics, cookies, local/session storage or external application requests in this source.
