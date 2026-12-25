@@ -1,7 +1,12 @@
 # LOTHLAND Developer Toolkit
 
-**A local-first workspace for everyday developer checks.**  
-Version 0.1.0 · no accounts, telemetry, runtime dependencies or external API calls.
+**Free, open-source offline developer tools for your browser.**
+
+Format and validate JSON, inspect CSV exports, encode or decode Base64 and URL components, calculate SHA-256 checksums, and run a lightweight release preflight without uploading your data to an online service.
+
+[Download the latest stable release (v0.1.0)](https://github.com/lothland/developer-toolkit/releases/tag/v0.1.0) · [QA report](QA.md) · [MIT License](LICENSE)
+
+No accounts, telemetry, runtime dependencies or external API calls in the application.
 
 ## Start
 
@@ -20,6 +25,16 @@ Open http://127.0.0.1:8765/ on the same computer. Stop the server with Ctrl+C. T
 | Codec Lab | UTF-8 Base64 and URI component encoding/decoding with strict invalid-input handling. |
 | Integrity Check | SHA-256 for UTF-8 text or a local file, using the browser's Web Crypto API. |
 | Release Preflight | Heuristic checks for potential secrets, private configuration references and merge markers. Outputs rule names and line numbers without echoing matches. |
+
+## Common developer tasks
+
+- **Format a JSON API response:** choose JSON Studio, paste a response, validate syntax, and format with two or four spaces. Minify when you need compact JSON. Numeric spellings and duplicate keys are preserved.
+- **Check a CSV export before importing it:** choose the comma, semicolon or tab delimiter. Review row-width mismatches, potentially missing headers and formula-like entries. The inspector does not execute spreadsheet formulas.
+- **Decode a Base64 or URL-encoded value:** use Codec Lab to convert UTF-8 text or test percent encoding. Invalid input produces an error rather than silently replacing characters.
+- **Verify a downloaded file:** choose Integrity Check, select the local file (up to 32 MiB) and compare the SHA-256 digest against the publisher's expected checksum.
+- **Review text before a public release:** paste a small text sample in Release Preflight to identify potential sensitive patterns or conflict markers. Findings are heuristic and report locations without displaying the matching values.
+
+The tools run locally after extraction. For confidential material, understand the application, browser extension and operating-system limitations below.
 
 ## Safety and limitations
 
